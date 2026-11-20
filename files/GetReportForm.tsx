@@ -27,17 +27,17 @@ const packages = [
   {
     id: 'basic',
     name: 'Basic Report',
-    stripeUrl: 'https://buy.stripe.com/9B6dR9axN0Nx1JPcMybo405',
+    stripeUrl: 'https://pdf-tech-2.myshopify.com/products/digital-pdf-basic?variant=68094163714278',
   },
   {
     id: 'standard',
     name: 'Standard Report',
-    stripeUrl: 'https://buy.stripe.com/cNi4gzcFVgMv0FL8wibo406',
+    stripeUrl: 'https://pdf-tech-2.myshopify.com/products/digital-pdf-standard?variant=68094223941862',
   },
   {
     id: 'premium',
     name: 'Premium Report',
-    stripeUrl: 'https://buy.stripe.com/aFabJ121heEn0FL3bYbo407',
+    stripeUrl: 'https://pdf-tech-2.myshopify.com/products/digital-pdf-premium?variant=68094271258854',
   },
 ]
 

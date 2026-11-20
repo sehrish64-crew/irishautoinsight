@@ -20,7 +20,7 @@ const contactInfo = [
   {
     icon: MapPin,
     titleKey: 'contact_info_office',
-    details: ['351A GREEN STREET LONDON ENGLAND E13 9AR'],
+    details: ['Dublin, Ireland'],
     gradient: 'from-blue-600 to-blue-500'
   }
 ]
