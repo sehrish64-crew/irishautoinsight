@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronRight, TrendingUp, FileText, AlertTriangle, Zap, Shield } from 'lucide-react'
@@ -9,7 +9,6 @@ import { useTranslations } from '@/lib/translations'
 export default function FeaturesGrid() {
   const { t } = useTranslations()
   const [activeTab, setActiveTab] = useState('odometer')
-  const [isAutoPlay, setIsAutoPlay] = useState(true)
 
   const tabs = [
     { id: 'odometer', labelKey: 'features_tab_odometer' },
@@ -19,21 +18,6 @@ export default function FeaturesGrid() {
     { id: 'technical', labelKey: 'features_tab_technical' },
     { id: 'stolen', labelKey: 'features_tab_stolen' },
   ]
-
-  // Auto-cycle through tabs
-  useEffect(() => {
-    if (!isAutoPlay) return
-
-    const interval = setInterval(() => {
-      setActiveTab((prevTab) => {
-        const currentIndex = tabs.findIndex((tab) => tab.id === prevTab)
-        const nextIndex = (currentIndex + 1) % tabs.length
-        return tabs[nextIndex].id
-      })
-    }, 5000) // Change tab every 5 seconds
-
-    return () => clearInterval(interval)
-  }, [isAutoPlay, tabs])
 
   return (
     <section className="py-12 sm:py-16 md:py-24 bg-white">
@@ -52,16 +36,11 @@ export default function FeaturesGrid() {
         <div 
           className="flex overflow-x-auto gap-2 sm:gap-4 md:gap-8 mb-0 border-b border-gray-200 pb-0 animate-fade-in-up" 
           style={{ animationDelay: '0.1s' }}
-          onMouseEnter={() => setIsAutoPlay(false)}
-          onMouseLeave={() => setIsAutoPlay(true)}
         >
           {tabs.map((tab) => (
             <div key={tab.id} className="relative min-w-max md:flex-initial">
               <button
-                onClick={() => {
-                  setActiveTab(tab.id)
-                  setIsAutoPlay(false)
-                }}
+                onClick={() => setActiveTab(tab.id)}
                 className={`text-xs sm:text-sm md:text-base font-semibold whitespace-nowrap pb-3 sm:pb-4 px-2 sm:px-3 md:px-4 transition-all duration-300 relative group ${
                   activeTab === tab.id
                     ? 'text-blue-600'
@@ -73,16 +52,7 @@ export default function FeaturesGrid() {
               
               {/* Loader Bar */}
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-200 rounded-full overflow-hidden w-full">
-                {activeTab === tab.id && isAutoPlay && (
-                  <div 
-                    className="h-full bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-500 rounded-full"
-                    style={{
-                      animation: 'tabProgress 5s linear forwards',
-                      width: '100%',
-                    }}
-                  ></div>
-                )}
-                {activeTab === tab.id && !isAutoPlay && (
+                {activeTab === tab.id && (
                   <div className="h-full w-full bg-gradient-to-r from-blue-600 to-cyan-500"></div>
                 )}
               </div>
@@ -374,15 +344,6 @@ export default function FeaturesGrid() {
           to {
             width: 100%;
             opacity: 1;
-          }
-        }
-
-        @keyframes tabProgress {
-          from {
-            width: 0%;
-          }
-          to {
-            width: 100%;
           }
         }
 

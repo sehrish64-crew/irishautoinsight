@@ -8,7 +8,7 @@
   },
   "scripts": {
     "preinstall": "npm set ignore-scripts false",
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
     "start:hostinger": "node hostinger-start.js",
