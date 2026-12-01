@@ -31,7 +31,7 @@ const packages = [
   {
     id: 'standard',
     name: 'Standard Report',
-    stripeUrl: 'https://buy.stripe.com/dRm5kE2mr4P61jKaXY0Fi03',
+    stripeUrl: 'https://buy.stripe.com/dRm7sMbX11CUgeE2rs0Fi04',
   },
   {
     id: 'premium',
